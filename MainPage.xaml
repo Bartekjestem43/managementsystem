@@ -1,0 +1,56 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="managementsystem.MainPage"
+             Title="System kolekcjonerstwa">
+
+    <Grid RowDefinitions="Auto,*" Padding="16" RowSpacing="12">
+        <Frame BackgroundColor="#D6E4FF" BorderColor="#0D47A1" Padding="14" CornerRadius="12">
+            <VerticalStackLayout Spacing="8">
+                <Label Text="Twoje kolekcje"
+                       FontSize="26"
+                       FontAttributes="Bold"
+                       TextColor="#0B2A4A" />
+                <Label Text="Dodaj i zarzadzaj dowolnym rodzajem kolekcji (ksiazki, gry, LEGO, plyty i inne)."
+                       TextColor="#173E72" />
+                <Label x:Name="DebugPathLabel"
+                       IsVisible="False"
+                       FontSize="12"
+                       TextColor="#173E72" />
+            </VerticalStackLayout>
+        </Frame>
+
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Spacing="12">
+                <Frame BackgroundColor="#FFE3B3" BorderColor="#E65100" Padding="14" CornerRadius="12">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="Nowa kolekcja" FontAttributes="Bold" TextColor="#7A4E00" />
+                        <Entry x:Name="CollectionNameEntry" Placeholder="Nazwa kolekcji" />
+                        <Picker x:Name="CollectionTypePicker" Title="Rodzaj kolekcji" />
+                        <Button Text="Dodaj kolekcje" Clicked="AddCollection_Clicked" BackgroundColor="#E65100" TextColor="White" />
+                    </VerticalStackLayout>
+                </Frame>
+
+                <CollectionView x:Name="CollectionsView" SelectionMode="None">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Frame Margin="0,0,0,10" Padding="12" BackgroundColor="#D4F2E8" BorderColor="#00897B" CornerRadius="10">
+                                <VerticalStackLayout Spacing="8">
+                                    <Label Text="{Binding Name}" FontSize="18" FontAttributes="Bold" TextColor="#0B5E55" />
+                                    <Label Text="{Binding Type, StringFormat='Typ: {0}'}" TextColor="#0B5E55" />
+                                    <Label Text="{Binding Items.Count, StringFormat='Elementy: {0}'}" TextColor="#0B5E55" />
+
+                                    <HorizontalStackLayout Spacing="10">
+                                        <Button Text="Otworz" Clicked="OpenCollection_Clicked" CommandParameter="{Binding Id}" BackgroundColor="#0D47A1" />
+                                        <Button Text="Usun" Clicked="DeleteCollection_Clicked" CommandParameter="{Binding Id}" BackgroundColor="#C62828" />
+                                    </HorizontalStackLayout>
+                                </VerticalStackLayout>
+                            </Frame>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+
+</ContentPage>

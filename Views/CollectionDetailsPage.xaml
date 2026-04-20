@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="managementsystem.Views.CollectionDetailsPage"
+             Title="Szczegoly kolekcji">
+
+    <Grid RowDefinitions="Auto,*" Padding="16" RowSpacing="12">
+        <Frame BackgroundColor="#D6E4FF" BorderColor="#0D47A1" Padding="14" CornerRadius="12">
+            <VerticalStackLayout Spacing="4">
+                <Label x:Name="CollectionTitleLabel" FontSize="24" FontAttributes="Bold" TextColor="#0B2A4A" />
+                <Label x:Name="CollectionTypeLabel" TextColor="#173E72" />
+            </VerticalStackLayout>
+        </Frame>
+
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Spacing="12">
+                <Frame BackgroundColor="#FFE3B3" BorderColor="#E65100" Padding="14" CornerRadius="12">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="Zarzadzanie kolumnami uzytkownika" FontAttributes="Bold" TextColor="#7A4E00" />
+                        <Entry x:Name="CustomColumnNameEntry" Placeholder="Nazwa nowej kolumny" />
+                        <Picker x:Name="CustomColumnTypePicker" Title="Typ danych" />
+                        <Entry x:Name="CustomColumnOptionsEntry" Placeholder="Opcje (tylko dla wyboru), np. nowy,uzyty" />
+                        <Button Text="Dodaj kolumne" Clicked="AddCustomColumn_Clicked" BackgroundColor="#E65100" />
+                        <Label x:Name="CustomColumnsPreviewLabel" FontSize="12" TextColor="#7A4E00" />
+                    </VerticalStackLayout>
+                </Frame>
+
+                <Frame BackgroundColor="#D4F2E8" BorderColor="#00897B" Padding="14" CornerRadius="12">
+                    <VerticalStackLayout Spacing="10">
+                        <Label x:Name="EditModeLabel" Text="Nowy element" FontAttributes="Bold" TextColor="#0B5E55" />
+                        <Entry x:Name="ItemNameEntry" Placeholder="Nazwa elementu" />
+                        <Entry x:Name="ItemPriceEntry" Placeholder="Cena" Keyboard="Numeric" />
+                        <Picker x:Name="ItemStatusPicker" Title="Status" />
+                        <Entry x:Name="ItemRatingEntry" Placeholder="Ocena 1-10" Keyboard="Numeric" />
+                        <Editor x:Name="ItemCommentEditor" Placeholder="Komentarz" AutoSize="TextChanges" />
+
+                        <Image x:Name="ItemImagePreview" HeightRequest="120" Aspect="AspectFit" BackgroundColor="#B8E0D2" />
+                        <Button Text="Wybierz grafike" Clicked="PickImage_Clicked" BackgroundColor="#0D47A1" />
+
+                        <VerticalStackLayout x:Name="CustomFieldInputsLayout" Spacing="8" />
+
+                        <HorizontalStackLayout Spacing="10">
+                            <Button Text="Zapisz element" Clicked="SaveItem_Clicked" BackgroundColor="#2E7D32" />
+                            <Button Text="Wyczysc formularz" Clicked="ClearForm_Clicked" BackgroundColor="#455A64" />
+                        </HorizontalStackLayout>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <CollectionView x:Name="ItemsCollectionView" SelectionMode="None">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Frame Margin="0,0,0,10" Padding="12" BackgroundColor="#E3F2FD" BorderColor="#1565C0" CornerRadius="10">
+                                <Frame.Triggers>
+                                    <DataTrigger TargetType="Frame" Binding="{Binding IsSold}" Value="True">
+                                        <Setter Property="Opacity" Value="0.45" />
+                                    </DataTrigger>
+                                </Frame.Triggers>
+
+                                <Grid ColumnDefinitions="90,*" ColumnSpacing="12">
+                                    <Image Grid.Column="0" Source="{Binding ImagePath}" HeightRequest="80" WidthRequest="80" Aspect="AspectFill" BackgroundColor="#C5DDF5" />
+
+                                    <VerticalStackLayout Grid.Column="1" Spacing="4">
+                                        <Label Text="{Binding Name}" FontAttributes="Bold" FontSize="17" />
+                                        <Label Text="{Binding Price, StringFormat='Cena: {0:C}'}" />
+                                        <Label Text="{Binding Status, StringFormat='Status: {0}'}" />
+                                        <Label Text="{Binding Rating, StringFormat='Ocena: {0}/10'}" />
+                                        <Label Text="{Binding Comment, StringFormat='Komentarz: {0}'}" />
+                                        <Label Text="{Binding CustomSummary}" />
+                                        <HorizontalStackLayout Spacing="10">
+                                            <Button Text="Edytuj" Clicked="EditItem_Clicked" CommandParameter="{Binding Id}" BackgroundColor="#0D47A1" />
+                                            <Button Text="Usun" Clicked="DeleteItem_Clicked" CommandParameter="{Binding Id}" BackgroundColor="#C62828" />
+                                        </HorizontalStackLayout>
+                                    </VerticalStackLayout>
+                                </Grid>
+                            </Frame>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>
